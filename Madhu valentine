@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: #ffe6eb;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.box {
+    text-align: center;
+    width: 100%;
+}
+
+h1 {
+    color: #e6005c;
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 12px 22px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+}
+
+#yes {
+    background: #ff4d79;
+    color: white;
+}
+
+#no {
+    background: #999;
+    color: white;
+    position: fixed;
+    left: 50%;
+    top: 60%;
+    transform: translate(-50%, -50%);
+    transition: all 0.25s ease;
+}
+
+#gif {
+    display: none;
+    margin-top: 25px;
+}
+
+img {
+    width: 220px;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Madhu, will you be my Valentine? ❤️</h1>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+
+    <div id="gif">
+        <h2>You had no choice 😂💖</h2>
+        <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const gif = document.getElementById("gif");
+
+function moveButton() {
+    const padding = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 150;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY + 100;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("mouseover", moveButton);
+
+yesBtn.addEventListener("click", () => {
+    gif.style.display = "block";
+});
+</script>
+
+</body>
+</html>
